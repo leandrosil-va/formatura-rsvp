@@ -61,6 +61,9 @@ export default function Login({ onLogin }) {
         <button className="btn btn-primary w-full" disabled={!password || loading}>
           {loading && <Loader2 className="animate-spin" size={18} />} Entrar
         </button>
+        <a href="/" className="block text-center text-sm text-ink/55 hover:text-primary">
+          ← Voltar ao convite
+        </a>
       </motion.form>
     </div>
   )

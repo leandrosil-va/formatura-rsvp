@@ -1,10 +1,10 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import gsap from 'gsap'
 import { SplitText } from 'gsap/SplitText'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { GraduationCap, Lock } from 'lucide-react'
+import { GraduationCap, Lock, LockKeyhole } from 'lucide-react'
 import Countdown from '../components/Countdown'
 import { DiplomaCorners, Divider } from '../components/Flourish'
 import Gallery from '../components/Gallery'
@@ -254,6 +254,12 @@ function Invitation({ config, invite, token, existing }) {
         <p className="font-caps text-xs tracking-[0.35em] opacity-70">
           {[config.course, config.institution, `TURMA ${config.classYear}`].filter(Boolean).join(' · ').toUpperCase()}
         </p>
+        <Link
+          to="/admin"
+          className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-surface/25 px-4 py-1.5 text-xs opacity-60 transition hover:border-accent hover:text-accent hover:opacity-100"
+        >
+          <LockKeyhole size={13} /> Área do formando
+        </Link>
       </footer>
     </main>
   )
